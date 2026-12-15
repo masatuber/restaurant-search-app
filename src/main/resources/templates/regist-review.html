@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>レビュー登録</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<!-- ネームの所にフォームフィールド定義を記述する -->
+	<h2>レビュー登録</h2>
+  <form th:action="@{/regist-review}" method="post">
+    【店舗ID】<br>
+    <input type="text" name="restaurantId"><br>
+    <br>
+    【利用者ID】<br>
+    <input type="text" name="userId"><br>
+    <br>
+    【来店日】<br>
+    <input type="date" name="visiDate"><br>
+    <br>
+    【評価】(1-5)<br>
+    <input type="text" name="rating"><br>
+    <br>
+    【一言コメント】<br>
+    <input type="text" name="comment" class="comment"><br>
+    <br>
+    <input type="submit" value="登録" class="btn">
+
+  </form>
+
+</body>
+</html>
