@@ -22,7 +22,7 @@ public class ReviewRegistForm {
 
   // 過去の日付を指定させる、未来の日付はバリデーションではじく、型変換ミスもある
   @Past(message="今日以前の日付を入力してください。")
-  private Date visiDate;
+  private Date visitDate;
 
   // 数値の 型変換ミスもある
   @NotNull(message="入力してください。")
