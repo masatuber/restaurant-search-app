@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 @Controller
 @RequiredArgsConstructor
-public class ReviewController {
+public class RegistController {
   private final RegistService service;
 
 // DIする時の初期化用のコンストラクタ、省略しないバージョン,リクワイアードArgsコンストラクタを使用すると4行分なくてよい
@@ -89,7 +89,7 @@ public class ReviewController {
 // サービスの変数はファイナルで作成する    String msg = service.regist(); 
 
     // 属性名はMSG 値は文字列をモデルに保存させる
-    model.addAttribute("msg", "レビュー登録が完了しました。");
-    return  "complete-regist-review";
+    model.addAttribute("msg", "レビュー登録");
+    return  "complete";
   }
 }
