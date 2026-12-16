@@ -6,26 +6,44 @@
 <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<!-- ネームの所にフォームフィールド定義を記述する -->
+<!-- フォームタグにオブジェクト設定、各項目はフォームクラスオブジェクトからフィールドを参照させる -->
 	<h2>レビュー登録</h2>
-  <form th:action="@{/regist-review}" method="post">
+  <form th:action="@{/regist-review}" th:object="${reviewRegistForm}" method="post">
+<!-- タイムリーフのフィールドを使用する,3つの属性が展開されるがURLリクエストを受信した時は、フィールドのvalueは空、確認画面から戻る場合は入力を確認した値が入る -->
     【店舗ID】<br>
-    <input type="text" name="restaurantId"><br>
-    <br>
-    【利用者ID】<br>
-    <input type="text" name="userId"><br>
-    <br>
-    【来店日】<br>
-    <input type="date" name="visiDate"><br>
-    <br>
-    【評価】(1-5)<br>
-    <input type="text" name="rating"><br>
-    <br>
-    【一言コメント】<br>
-    <input type="text" name="comment" class="comment"><br>
-    <br>
-    <input type="submit" value="登録" class="btn">
+    <input type="text" th:field="*{restaurantId}"><br>
 
+<!-- タイムリーフif ${条件、メソッド組込可能} th:errorsは typeMismatchのエラー側出力可能-->
+    <div th:if="${#fields.hasErrors('restaurantId')}" th:errors="*{restaurantId}" class="error-msg"></div>
+    <br>
+
+    【利用者ID】<br>
+    <input type="text"  th:field="*{userId}"><br>
+
+<!-- ユーザーIDバリデーション条件 -->
+    <div th:if="${#fields.hasErrors('userId')}" th:errors="*{userId}" class="error-msg"></div>
+    <br>
+
+    【来店日】<br>
+    <input type="date" th:field="*{visiDate}"><br>
+<!-- 日付バリデーション条件 sql.dateに変換する段階でエラー出るので、メッセージプロパティが表示される-->
+    <div th:if="${#fields.hasErrors('visiDate')}" th:errors="*{visiDate}" class="error-msg"></div>
+		<br>
+    【評価】(1-5)<br>
+		<input type="text" th:field="*{rating}"><br>
+
+<!-- 評価バリデーション条件 -->
+    <div th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" class="error-msg"></div>
+		<br>
+
+    【一言コメント】<br>
+    <input type="text" th:field="*{comment}" class="comment" ><br>
+
+<!-- コメント条件 -->
+    <div th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}" class="error-msg"></div>
+    <br>
+
+    <input type="submit" value="登録" class="btn">
   </form>
 
 </body>
