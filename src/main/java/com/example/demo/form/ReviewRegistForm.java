@@ -15,3 +15,4 @@ public class ReviewRegistForm {
   private String comment;
   // Integer（ラッパークラス）nullを扱える
 }
+// 次回はフォームバリデーション
