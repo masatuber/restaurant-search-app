@@ -1,4 +1,4 @@
-package com.example.demo.form;
+package com.restaurant.search.app.form;
 // sql Dateはデータベース（SQL）の DATE 型（年・月・日のみ）を扱うためのクラス
 import java.sql.Date;
 

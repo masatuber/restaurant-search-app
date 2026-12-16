@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 // フォームクラスのジャバファイルのインポート
-import com.example.demo.form.ReviewRegistForm;
+import com.restaurant.search.app.form.ReviewRegistForm;
 
 @Controller
 public class ReviewController {
