@@ -1,6 +1,0 @@
-spring.application.name=demo
-# データベース接続設定
-spring.datasource.url=
-spring.datasource.username=
-spring.datasource.password=
-spring.datasource.driver-class-name=
