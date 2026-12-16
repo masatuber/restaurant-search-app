@@ -36,3 +36,4 @@ build/
 # application.propertiesをGit管理対象外にする
 # /src/main/resources/application.properties
 DB.md
+application.properties.example
